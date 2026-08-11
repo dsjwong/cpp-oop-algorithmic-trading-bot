@@ -9,8 +9,8 @@ Simulates a live trading environment where a `TradingBot` executes buy/sell/hold
 ## Tech Stack
 
 - **Language:** C++17
-- **Concepts:** OOP, strategy pattern, inheritance, polymorphism, Makefile build
-- **Build:** Makefile
+- **Concepts:** OOP, strategy pattern, inheritance, polymorphism
+- **Build:** g++ (see note below — the checked-in Makefile currently has no rules)
 
 ## Architecture
 
@@ -42,10 +42,14 @@ cpp-oop-algorithmic-trading-bot/
 
 ## How to Build & Run
 
+Requires a C++17-compatible compiler (GCC 9+ or Clang 10+). No external libraries required — standard library only.
+
 ```bash
-make
+g++ -std=c++17 -O2 -Wall -o trading_bot main.cpp Market.cpp Strategy.cpp MeanReversionStrategy.cpp TrendFollowingStrategy.cpp WeightedTrendFollowingStrategy.cpp TradingBot.cpp Utils.cpp
 ./trading_bot
 ```
+
+> **Note:** the `Makefile` in this repository currently has no build rules (0 bytes), so `make` fails with `No targets. Stop.` Use the g++ command above until the Makefile is filled in.
 
 ## Key Design Patterns
 
@@ -60,17 +64,3 @@ make
 | Mean Reversion | Price < mean - σ → BUY; Price > mean + σ → SELL |
 | Trend Following | Consecutive up-ticks → BUY; consecutive down-ticks → SELL |
 | Weighted Trend | As above but recent prices weighted more heavily via EMA |
-
-## Building
-
-Requires a C++17-compatible compiler (GCC 9+ or Clang 10+).
-
-```bash
-# Compile
-g++ -std=c++17 -O2 -Wall -o main main.cpp
-
-# Or with CMake (if CMakeLists.txt is present)
-cmake -B build && cmake --build build
-```
-
-No external libraries required — standard library only.
